@@ -9,7 +9,7 @@ In order to bind to any address, user can specify address `0.0.0.0` or `::`. In 
 In order to bind to any ephemeral port, user can specify `port = 0`, then the OS will choose the port  
 By default no two sockets can be bound to same `(source address, source port)`, e.g., if any socket is bound to `0.0.0.0:21`, then no other address can be bound to port 21
 
-## Syscalls
+# Syscalls
 | syscall | info |
 |-|-|
 |socket(domain, type, protocol)|returns socket file descriptor (fd)|
@@ -45,6 +45,11 @@ However if `SO_REUSEADDR` is set, it is possible to bind to such (not-yet-fully)
 
 Allows arbitrary number of sockets to bind to exactly the same source address and port as long as all prior bound sockets also had `SO_REUSEPORT` set.
 For Linux (>= 3.9): all sockets that want to share the same combination of address and port must belong to processes that share the same effective user ID. 
+
+## Bind options
+
+### INADDR_ANY
+Equal to calling `bind` for address "0.0.0.0" (`sin_addr.s_addr`), which specifies all available interfaces.
 
 # TCP socket states
 ![](https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Tcp_state_diagram_fixed.svg/796px-Tcp_state_diagram_fixed.svg.png)
