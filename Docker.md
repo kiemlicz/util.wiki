@@ -161,8 +161,32 @@ For full list of supported drivers refer to [storage drivers](https://docs.docke
 It is possible that run init/upstart/service script specifies `-H` flag for startup command.  
 This must be removed from script itself, otherwise `dockerd` will fail to start
 
+## Underlying technology
+Several linux kernel features are used by Docker.
+
+### Namespaces
+5 Linux [namespaces](contenerization.md#namespaces) are used in Docker implementation
+
+1. `pid`
+2. `net`
+3. `ipc`
+4. `mnt`
+5. `uts`
+
+The `cgoup` namespace is not used.
+
+### Control groups (`cgroups`)
+Allows limiting available resources (e.g. hardware resources) for containers. For instance allows to specify available amount of memory
+
+### Union file systems
+UnionFS
+
+### Container format
+The mix of aforementioned three (namespaces, cgroups and union fs) is called the container format. The current default: `libcontainer`. This abstractions will allow other formats like BSD Jalis to be used interchangeably 
+
 # References
  1. https://docs.docker.com/develop/develop-images/dockerfile_best-practices/#label
  2. https://lwn.net/Articles/621006/
  3. https://www.slideshare.net/kerneltlv/namespaces-and-cgroups-the-basis-of-linux-containers
  4. https://codefresh.io/docker-tutorial/java_docker_pipeline/
+ 5. https://docs.docker.com/get-started/overview/

@@ -43,13 +43,11 @@ lrwxrwxrwx 1 thedude thedude 0 May 20 20:19 uts -> uts:[4026571838]
 `lsns`
 
 ### Control groups
-Usually referred to as cgroups. Linux feature that organises processes into hierarchical groups whose usage of various types of resources
+Usually referred as cgroups. 
+Linux feature that organises processes into hierarchical groups whose usage of various types of resources
 can be limited and monitored 
 
 ### Union file systems
-TODO
-
-### Container format
 TODO
 
 ## Benefits
