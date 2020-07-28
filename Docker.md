@@ -165,7 +165,7 @@ This must be removed from script itself, otherwise `dockerd` will fail to start
 Several linux kernel features are used by Docker.
 
 ### Namespaces
-5 Linux [namespaces](contenerization.md#namespaces) are used in Docker implementation
+5 Linux [namespaces](Contenerization.md#namespaces) are used in Docker implementation
 
 1. `pid`
 2. `net`
