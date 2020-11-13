@@ -60,7 +60,7 @@ Check what states are going to be applied: `salt '*' state.show_top`
 Execute all matching states from given environment: `salt '*' state.highstate [saltenv=base]`  
 Execute single state: `salt '*' state.apply <statename> [saltenv=<env>]`
 
-# References:
+# References
 1. https://repo.saltstack.com/
 2. https://docs.saltstack.com/en/getstarted/config/functions.html
 3. https://docs.saltstack.com/en/latest/topics/tutorials/states_pt1.html

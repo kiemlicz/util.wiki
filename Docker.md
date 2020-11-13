@@ -71,6 +71,7 @@ The verify layer re-use: `docker system df -v`
 ##### process reaping
 When the (main) application spawns processes inside of container it's the application's responsibility to cleanup process after it completes.
 Usually it was done by `PID 1 init` process, but the docker lacks one (by default at least)  
+Since container uses its own `pid` namespace, as long as the container lives, the host's `init` process cannot clean orphaned processes.
  
 #### Image types
 There are two types of images in docker terminology:
@@ -190,3 +191,4 @@ The mix of aforementioned three (namespaces, cgroups and union fs) is called the
  3. https://www.slideshare.net/kerneltlv/namespaces-and-cgroups-the-basis-of-linux-containers
  4. https://codefresh.io/docker-tutorial/java_docker_pipeline/
  5. https://docs.docker.com/get-started/overview/
+ 6. https://stackoverflow.com/questions/49162358/docker-init-zombies-why-does-it-matter

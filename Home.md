@@ -4,7 +4,7 @@ Useful (I hope) supplementary to [util](https://github.com/kiemlicz/util) projec
 Information about various linux tools to aid day-to-day work.
 
 ### Cheatsheet
-![](http://brendangregg.com/Perf/linux_perf_tools_full.png)
+![](http://brendangregg.com/Perf/linux_observability_tools.png)
 http://brendangregg.com/linuxperf.html
 
 #### Writing zsh completions references
