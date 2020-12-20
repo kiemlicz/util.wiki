@@ -65,7 +65,7 @@ In reality due to intermediate equipment it is less than 3.2km
 
 ## Frame 802.3
 | preamble (8B) | destination address (6B) | source address (6B) | Type (2B) | Data (46B-1500B) | Frame Sequence Check (2B) |
-|-|-|-|-|-|
+|-|-|-|-|-|-|
 |-|-|0800 - IPv4, 08100 - 802.1q|zero padded if less than 46B|CRC|
 
 # References
