@@ -20,12 +20,14 @@
    * [unattended installation](unattended)
 3. Networks
    * [Configuration](netcfg)
-   * [Traffic dumping](traffic)
    * Protocols
      * [SSH](ssh)
      * [SSL](ssl)
+   * [Link layer](net-link-layer)
    * [Sockets](sockets)
    * [Routing](routing)
+   * [Tunneling](tunneling)
+   * [Debugging](net-debug)   
 4. Virtualization
    * [VM](vm)
      * [KVM](KVM)
