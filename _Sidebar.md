@@ -29,7 +29,7 @@
    * [Tunneling](tunneling)
      * [IPsec](IPsec)
    * [Debugging](net-debug)
-   * [LoRa](lora)
+   * [LoRa](LoRa)
 4. Virtualization
    * [VM](vm)
      * [KVM](KVM)

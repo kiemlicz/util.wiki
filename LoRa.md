@@ -32,12 +32,13 @@ Consumes end device data (decrypts as well). Sends data to end devices
 
 # Physical Layer
 The term: LoRa, per se defines the physical layer.  
-Proprietary protocol derived from [CSS](https://en.wikipedia.org/wiki/Chirp_spread_spectrum)
+Proprietary protocol derived from [CSS](https://en.wikipedia.org/wiki/Chirp_spread_spectrum).
 Can be compared to ISO/OSI L1
 
 # Communication Layer
-Described by the LoRaWAN protocol.
+Described by the LoRaWAN protocol.  
 Hard to compare with any ISO/OSI layer since it descibes multiple network components.
+
 ![](http://www.techplayon.com/wp-content/uploads/2018/10/LoRa-Call2-730x342.png)
 For end device to communicate with application, the registration within Network server is requried (this process is actually called "Activation").
 To use raw LoRa no registration is required. Activation is granted based on Device EUI.  
