@@ -28,7 +28,8 @@
    * [Routing](routing)
    * [Tunneling](tunneling)
      * [IPsec](IPsec)
-   * [Debugging](net-debug)   
+   * [Debugging](net-debug)
+   * [LoRa](lora)
 4. Virtualization
    * [VM](vm)
      * [KVM](KVM)
