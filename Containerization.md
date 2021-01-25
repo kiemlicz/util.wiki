@@ -3,7 +3,8 @@ Often seen as na advancement from `chroot` technique. For given process and its 
 
 Containers provide more: process resources are isolated via kernel namespaces and resource usage is controlled via cgroups.  
 Both the host and container share **the same kernel**.  
-Engine responsible for providing the execution environment for application is called _virtualization container_. 
+The "container" is not a in-kernel term. 
+The closest definition: namespaces + cgroups = containers.
 
 ## Concepts
 Following **linux kernel** concepts are the building blocks of containers

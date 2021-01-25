@@ -66,6 +66,36 @@ Both of them use three different types of materializing checks:
 Both probes accept different thresholds, periods and inital delays.  
 Using `port-forward` for accessing non-ready PODs bypasses the non-routing restriction.
 
+# Resources
+POD resources may be limited to not use all of node available resources.
+Adjusted using `requests` and `limits`
+```
+apiVersion: v1
+kind: Pod
+metadata:
+  name: example
+spec:
+  containers:
+  - image: httpd
+    name: example
+    resources:
+      requests:
+        cpu: 100m
+        memory: 128Mi
+      limits:
+        cpu: 1000m
+        memory: 256Mi
+```
+<tools container awareness e.g. ps vs free>
+<oomkiller container awareness>
+
+## `requests`
+Kubernetes Scheduler uses this value to place the POD on _the best_ node.
+This is the value that the node will at least reserve for POD
+
+## `limits`
+<TODO>
+
 # Init containers
 Run certain scripts/procedures during POD startup. 
 Affects the POD status change path:  
