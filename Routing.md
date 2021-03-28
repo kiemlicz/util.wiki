@@ -38,7 +38,7 @@ Dissection:
 |`host`|valid only within host, not routable|
 
 ## Routing policy
-It is possible to route packet not only based on destination IP, but rather using some additional information, e.g. source address, protocol or packet size. 
+It is possible to route packet not only based on destination IP, but rather using some additional information, e.g. source address, protocol or packet size.  
 In order to do that following kernel options must be enabled (`y`)
 ```
 > cat /boot/config-$(uname -r) | grep CONFIG_IP_ADVANCED_ROUTER
@@ -50,9 +50,18 @@ _Policies_ can route **selectively** traffic using different paths.
 _Policy_ is picked before routing decision.  
 _Policy_ can determine which routing table to use (it is possible to have multiple routing tables).
 
-`ip rule show` shows which route table will be used for particular set of information  
+### RPDB
+Different routing tables are picked based on defined selector.  
+`ip rule list` shows which route table will be used for particular set of information  
 ```
-> ip rule show
+> ip rule list
+> #default output
+0:      from all lookup local 
+32766:  from all lookup main 
+32767:  from all lookup default 
+
+> #other host
+> ip rule list
 0:      from all lookup local 
 9:      from all fwmark 0x2 lookup o2 
 10:     from all fwmark 0x1 lookup o1 
@@ -60,13 +69,16 @@ _Policy_ can determine which routing table to use (it is possible to have multip
 32766:  from all lookup main 
 32767:  from all lookup default 
 ```
-Dissection:
-First column shows entry priority:  
-`from all` - any packet  
-`from all fwmark 0x1` - any packet with iptables `mark` 0x1  
-`lookup tablename` - use tablename routing table
 
-in order to add routing table:
+Dissection:
+`0:` - first column shows entry priority. Lower the number, higher the priority  
+`from all` - **the selector** part: any packet in this case  
+`from all fwmark 0x1` - **the selector** part: any packet with iptables `mark` 0x1  
+`lookup tablename` - **the action** part: use `tablename` routing table
+
+Rules are scanned starting from the lowest number, selector is applied to {src address, dst address, in interface, tos, fwmark} 
+
+in order to add routing table to the RPDB (Routing Policy Database):
 `echo "100     o1" >> /etc/iproute2/rt_tables`
 
 Display routing table entries: `ip r s t tablename`
@@ -80,3 +92,4 @@ Display routing table entries: `ip r s t tablename`
 1. https://silo.tips/download/advanced-routing-scenarios-policy-based-routing-concepts-and-linux-implementatio
 1. https://upload.wikimedia.org/wikipedia/commons/3/37/Netfilter-packet-flow.svg
 1. http://linux-ip.net/html/tools-ip-rule.html
+1. [Available IP rules](https://manpages.debian.org/buster/iproute2/ip-rule.8.en.html)
