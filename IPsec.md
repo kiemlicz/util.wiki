@@ -71,7 +71,7 @@ Description of the IPsec processing on the Linux OS
 ![IPsec implementation](https://thermalcircle.de/lib/exe/fetch.php?media=linux:linux-ipsec-impl1.png)
 After negotiating IKE_SA the SA and SP for actual VPN connection are negotiated and injected into kernel.
 The IPsec processing uses XFRM framework (the part of kernel), it is "hooked" into packet flow (`xfrm` states), allows for various 'transforms':
-![Packet flow](https://en.wikipedia.org/wiki/Iptables#/media/File:Netfilter-packet-flow.svg)
+![Packet flow](https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Netfilter-packet-flow.svg/2000px-Netfilter-packet-flow.svg.png)
 There are actually three XFRM lookup calls (diagram shows only two). 
 The use of either of them is determined by packet destination address:
 - `dir in` input policy, selector for **already decrypted** packages
